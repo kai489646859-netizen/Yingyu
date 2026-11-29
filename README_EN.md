@@ -9,4 +9,6 @@ Features include multiple servers and accounts, watch progress, playback speed, 
 
 Yingyu provides client software only. Use only servers and media you are authorized to access. See [licensing and disclaimers](OPEN_SOURCE_AND_DISCLAIMER.md), [third-party notices](THIRD_PARTY_NOTICES.md) and [privacy](PRIVACY.md).
 
+Development tools used in this project: **Codex**, **Antigravity**.
+
 [简体中文](README.md)
