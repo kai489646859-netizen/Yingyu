@@ -4,7 +4,7 @@
   <p>面向 Android 和 Windows 的第三方 Emby 媒体播放器</p>
 </div>
 
-[下载软件](#下载) · [更新日志](CHANGELOG.md) · [使用说明](#使用说明) · [赞助](#赞助) · [免责声明](#免责声明) · [English](README_EN.md)
+[发行版](https://github.com/kai489646859-netizen/Yingyu/releases) · [更新日志](CHANGELOG.md) · [使用说明](#使用说明) · [赞助](#赞助) · [免责声明](#免责声明) · [English](README_EN.md)
 
 ## 说明
 
@@ -14,15 +14,6 @@
 - **观看记录**　查看续播位置和已看状态，支持按服务器标记跳过片头、片尾及自动连播。
 - **播放控制**　支持倍速、章节、音轨和字幕切换，以及兼容的 STRM 和 ISO/BDMV 播放路径。HDR 和杜比视界的处理取决于片源、系统和显示设备。
 - **放映厅**　手机、平板和 Windows 均有可切换的放映厅布局。Windows 可查看当前画面输出，并根据输出方式使用画质预设。
-
-## 下载
-
-| 平台 | 安装包 | 系统要求 |
-| --- | --- | --- |
-| Android | [0.0.3 APK](https://github.com/kai489646859-netizen/Yingyu/releases/download/android-formal-v0.0.3/Yingyu-0.0.3.apk) | Android 8.0+，arm64-v8a / armeabi-v7a / x86_64 |
-| Windows | [0.0.3 EXE](https://github.com/kai489646859-netizen/Yingyu/releases/download/android-formal-v0.0.3/Yingyu-Setup-x64-0.0.3.exe) | Windows 10 / 11，x64 |
-
-各版本的 Android 和 Windows 更新说明、SHA-256、对应源码及调试符号见 [GitHub Releases](https://github.com/kai489646859-netizen/Yingyu/releases)。
 
 ## 使用说明
 

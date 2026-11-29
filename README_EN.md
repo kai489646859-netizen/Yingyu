@@ -5,12 +5,7 @@
 
 An independent Emby client for Android phones and tablets and Windows PCs. Browse and search your own library, resume watching and play original files with mpv.
 
-| Platform | Download | Requirements |
-| --- | --- | --- |
-| Android | [0.0.3 APK](https://github.com/kai489646859-netizen/Yingyu/releases/download/android-formal-v0.0.3/Yingyu-0.0.3.apk) | Android 8.0+ |
-| Windows | [0.0.3 EXE](https://github.com/kai489646859-netizen/Yingyu/releases/download/android-formal-v0.0.3/Yingyu-Setup-x64-0.0.3.exe) | Windows 10 / 11, x64 |
-
-Features include multiple servers and accounts, watch progress, playback speed, chapters, audio and subtitle selection, and an optional theater layout. [Official releases](https://github.com/kai489646859-netizen/Yingyu/releases) contain installation notes, checksums, source archives and debug symbols.
+Features include multiple servers and accounts, watch progress, playback speed, chapters, audio and subtitle selection, and an optional theater layout. [Official releases](https://github.com/kai489646859-netizen/Yingyu/releases) contain installers, installation notes, checksums, source archives and debug symbols.
 
 Yingyu provides client software only. Use only servers and media you are authorized to access. See [licensing and disclaimers](OPEN_SOURCE_AND_DISCLAIMER.md), [third-party notices](THIRD_PARTY_NOTICES.md) and [privacy](PRIVACY.md).
 
