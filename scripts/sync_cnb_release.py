@@ -146,13 +146,13 @@ def main():
                 "prerelease": True, "make_latest": "false",
             })
         existing = {asset["name"] for asset in (mirror.get("assets") or [])}
+        to_upload = [item for item in output if item.suffix == ".json" or item.name not in existing]
         for item in output:
-            if item.name in existing:
+            if item not in to_upload:
                 verify_cnb(tag, item, checks)
-        upload_cnb(tag, [item for item in output if item.name not in existing], packages)
-        for item in output:
-            if item.name not in existing:
-                verify_cnb(tag, item, checks)
+        upload_cnb(tag, to_upload, packages)
+        for item in to_upload:
+            verify_cnb(tag, item, checks)
         if github_release("latest")["id"] != release["id"]:
             raise RuntimeError("A newer GitHub release was published while mirroring")
         cnb_request("/" + mirror["id"], "PATCH", {"prerelease": False, "make_latest": "true"})
