@@ -4,7 +4,7 @@
   <p>面向 Android 和 Windows 的第三方 Emby 媒体播放器</p>
 </div>
 
-[发行版](https://github.com/kai489646859-netizen/Yingyu/releases) · [更新日志](CHANGELOG.md) · [使用说明](#使用说明) · [赞助](#赞助) · [免责声明](#免责声明) · [English](README_EN.md)
+[下载最新正式版](https://github.com/kai489646859-netizen/Yingyu/releases/latest) · [全部发行](https://github.com/kai489646859-netizen/Yingyu/releases) · [更新日志](CHANGELOG.md) · [使用说明](#使用说明) · [赞助](#赞助) · [免责声明](#免责声明) · [English](README_EN.md)
 
 ## 说明
 
