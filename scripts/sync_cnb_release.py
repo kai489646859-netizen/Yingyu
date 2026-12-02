@@ -61,10 +61,10 @@ def announcement(body, platform):
     return (f"## {section}".encode()[:8000].decode(errors="ignore").rstrip() if section else "")
 
 
-def sign_manifest(platform, version, package, notes, key, target):
+def sign_manifest(platform, channel, version, package, notes, key, target):
     text = json.dumps({
         "platform": platform,
-        "channel": "formal",
+        "channel": channel,
         "version": version,
         "size": package.stat().st_size,
         "sha256": digest(package),
@@ -111,16 +111,27 @@ def upload_cnb(tag, files, directory):
 
 def main():
     tag = os.environ["RELEASE_TAG"]
-    if not re.fullmatch(r"android-formal-v[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}", tag):
-        raise ValueError("Expected the exact Android/Windows stable release tag")
+    is_formal = bool(re.fullmatch(r"android-formal-v[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}", tag))
+    is_beta = bool(re.fullmatch(r"android-beta\.[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}\.(0|[1-9][0-9]*)", tag))
+    if not is_formal and not is_beta:
+        raise ValueError("Expected an Android/Windows formal or beta release tag")
     if not os.environ.get("CNB_TOKEN") or not os.environ.get("UPDATE_SIGNING_KEY"):
         raise RuntimeError("Configure the two release secrets before running this workflow")
     release = github_release(f"tags/{tag}")
-    if release["draft"] or release["prerelease"] or not release["published_at"]:
-        raise RuntimeError("GitHub has not published this as a stable release")
-    if github_release("latest")["id"] != release["id"]:
-        raise RuntimeError("Only the current public GitHub release can be promoted")
-    version = tag.removeprefix("android-formal-v")
+    if release["draft"] or not release["published_at"]:
+        raise RuntimeError("GitHub has not published this release")
+    if is_formal:
+        if release["prerelease"]:
+            raise RuntimeError("Formal release tag must not be a prerelease")
+        if github_release("latest")["id"] != release["id"]:
+            raise RuntimeError("Only the current public GitHub latest release can be promoted")
+        channel = "formal"
+        version = tag.removeprefix("android-formal-v")
+    else:
+        if not release["prerelease"]:
+            raise RuntimeError("Beta release tag must be marked as a prerelease")
+        channel = "beta"
+        version = tag.removeprefix("android-")
     filenames = {"android": f"Yingyu-{version}.apk", "windows": f"Yingyu-Setup-x64-{version}.exe"}
     published = {asset["name"]: asset for asset in release["assets"]}
     with tempfile.TemporaryDirectory(prefix="yingyu-cnb-") as work:
@@ -142,7 +153,7 @@ def main():
             if installer.stat().st_size != asset["size"] or digest(installer) != asset["digest"][7:]:
                 raise RuntimeError(f"GitHub asset failed verification: {name}")
             target = packages / f"yingyu-{platform}-update-v1.json"
-            sign_manifest(platform, version, installer, announcement(release["body"] or "", platform), key, target)
+            sign_manifest(platform, channel, version, installer, announcement(release["body"] or "", platform), key, target)
             output.extend((installer, target))
         key.unlink()
         mirror = cnb_request(f"/tags/{tag}", allow_missing=True)
@@ -160,10 +171,13 @@ def main():
         upload_cnb(tag, to_upload, packages)
         for item in to_upload:
             verify_cnb(tag, item, checks)
-        if github_release("latest")["id"] != release["id"]:
-            raise RuntimeError("A newer GitHub release was published while mirroring")
-        cnb_request("/" + mirror["id"], "PATCH", {"prerelease": False, "make_latest": "true"})
-    print(f"Verified and promoted {tag} to the CNB mirror")
+        if is_formal:
+            if github_release("latest")["id"] != release["id"]:
+                raise RuntimeError("A newer GitHub release was published while mirroring")
+            cnb_request("/" + mirror["id"], "PATCH", {"prerelease": False, "make_latest": "true"})
+        else:
+            cnb_request("/" + mirror["id"], "PATCH", {"prerelease": True, "make_latest": "false"})
+    print(f"Verified and mirrored {tag} ({channel}) to the CNB mirror")
 
 
 if __name__ == "__main__":

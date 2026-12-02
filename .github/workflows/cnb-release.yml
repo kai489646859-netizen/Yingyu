@@ -1,14 +1,14 @@
-name: Sync stable installers to CNB
+name: Sync releases to CNB
 
 run-name: Mirror ${{ inputs.tag || github.event.release.tag_name }} to CNB
 
 on:
   release:
-    types: [published]
+    types: [published, prereleased]
   workflow_dispatch:
     inputs:
       tag:
-        description: Published stable release tag to retry
+        description: Published formal or beta release tag to sync
         required: true
         type: string
 
@@ -16,12 +16,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: cnb-stable-release
+  group: cnb-release-mirror
   cancel-in-progress: false
 
 jobs:
   sync:
-    if: github.repository == 'kai489646859-netizen/Yingyu' && startsWith(inputs.tag || github.event.release.tag_name, 'android-formal-v') && (github.event_name != 'release' || !github.event.release.prerelease)
+    if: github.repository == 'kai489646859-netizen/Yingyu' && (startsWith(inputs.tag || github.event.release.tag_name, 'android-formal-v') || startsWith(inputs.tag || github.event.release.tag_name, 'android-beta.'))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
