@@ -1,0 +1,38 @@
+name: Sync stable installers to CNB
+
+run-name: Mirror ${{ inputs.tag || github.event.release.tag_name }} to CNB
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published stable release tag to retry
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cnb-stable-release
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'kai489646859-netizen/Yingyu' && startsWith(inputs.tag || github.event.release.tag_name, 'android-formal-v') && (github.event_name != 'release' || !github.event.release.prerelease)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - name: Mirror and verify release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CNB_TOKEN: ${{ secrets.CNB_RELEASE_TOKEN }}
+          UPDATE_SIGNING_KEY: ${{ secrets.YINGYU_UPDATE_SIGNING_KEY }}
+          RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+        run: python3 scripts/sync_cnb_release.py
