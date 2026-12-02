@@ -37,7 +37,8 @@ def cnb_request(path, method="GET", data=None, allow_missing=False):
     )
     try:
         with urllib.request.build_opener(NoRedirect()).open(request, timeout=30) as response:
-            return json.load(response)
+            body = response.read()
+            return json.loads(body) if body.strip() else None
     except urllib.error.HTTPError as error:
         if allow_missing and error.code == 404:
             return None
