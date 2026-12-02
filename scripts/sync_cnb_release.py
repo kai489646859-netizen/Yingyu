@@ -91,7 +91,7 @@ def verify_cnb(tag, source, download_dir):
 
 def upload_cnb(tag, files, directory):
     if files:
-        subprocess.run([
+        result = subprocess.run([
             "docker", "run", "--rm", "-e", "CNB_TOKEN",
             "-e", "CNB_API_ENDPOINT=https://api.cnb.cool",
             "-e", "CNB_WEB_ENDPOINT=https://cnb.cool", "-e", f"CNB_REPO_SLUG={CNB}",
@@ -99,7 +99,14 @@ def upload_cnb(tag, files, directory):
             "-e", "PLUGIN_ATTACHMENTS=" + ",".join(item.name for item in files),
             "-v", f"{directory}:/workspace:ro", "-w", "/workspace",
             "cnbcool/attachments:latest",
-        ], check=True)
+        ], capture_output=True, text=True)
+        for line in (result.stdout or "").splitlines():
+            if not line.lstrip().startswith("##["):
+                print(line)
+        if result.stderr:
+            print(result.stderr, end="")
+        if result.returncode != 0:
+            raise RuntimeError(f"CNB attachment upload failed with exit code {result.returncode}")
 
 
 def main():
