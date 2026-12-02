@@ -30,6 +30,7 @@ def cnb_request(path, method="GET", data=None, allow_missing=False):
         data=None if data is None else json.dumps(data).encode(),
         method=method,
         headers={
+            "Accept": "application/vnd.cnb.api+json",
             "Authorization": "Bearer " + os.environ["CNB_TOKEN"],
             "Content-Type": "application/json",
         },
