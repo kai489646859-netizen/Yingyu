@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mirror the published stable dual-platform release and its signed manifests."""
+"""Mirror published Yingyu installers and their platform-specific signed manifests."""
 
 import base64
 import hashlib
@@ -109,10 +109,26 @@ def upload_cnb(tag, files, directory):
             raise RuntimeError(f"CNB attachment upload failed with exit code {result.returncode}")
 
 
+def release_packages(version, assets):
+    filenames = {"android": f"Yingyu-{version}.apk", "windows": f"Yingyu-Setup-x64-{version}.exe"}
+    published = {asset["name"]: asset for asset in assets}
+    packages = {}
+    for platform, name in filenames.items():
+        if name not in published:
+            continue
+        asset = published[name]
+        if asset["state"] != "uploaded" or not re.fullmatch(r"sha256:[0-9a-f]{64}", asset.get("digest") or ""):
+            raise RuntimeError(f"GitHub asset is not uploaded with a SHA-256 digest: {name}")
+        packages[platform] = asset
+    if not packages:
+        raise RuntimeError(f"No Android or Windows installer found for {version}")
+    return packages
+
+
 def main():
     tag = os.environ["RELEASE_TAG"]
-    is_formal = bool(re.fullmatch(r"android-formal-v[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}", tag))
-    is_beta = bool(re.fullmatch(r"android-beta\.[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}\.(0|[1-9][0-9]*)", tag))
+    is_formal = bool(re.fullmatch(r"(?:android|windows)-formal-v[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}", tag))
+    is_beta = bool(re.fullmatch(r"(?:android|windows)-beta\.[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}\.(0|[1-9][0-9]*)", tag))
     if not is_formal and not is_beta:
         raise ValueError("Expected an Android/Windows formal or beta release tag")
     if not os.environ.get("CNB_TOKEN") or not os.environ.get("UPDATE_SIGNING_KEY"):
@@ -126,14 +142,16 @@ def main():
         if github_release("latest")["id"] != release["id"]:
             raise RuntimeError("Only the current public GitHub latest release can be promoted")
         channel = "formal"
-        version = tag.removeprefix("android-formal-v")
+        version = tag.split("-formal-v", 1)[1]
     else:
         if not release["prerelease"]:
             raise RuntimeError("Beta release tag must be marked as a prerelease")
         channel = "beta"
-        version = tag.removeprefix("android-")
-    filenames = {"android": f"Yingyu-{version}.apk", "windows": f"Yingyu-Setup-x64-{version}.exe"}
-    published = {asset["name"]: asset for asset in release["assets"]}
+        version = tag.split("-", 1)[1]
+    installers = release_packages(version, release["assets"])
+    if len(installers) == 1 and os.environ.get("GITHUB_EVENT_NAME") == "release":
+        print(f"{tag} contains one platform; use workflow_dispatch for the separate CNB upload")
+        return
     with tempfile.TemporaryDirectory(prefix="yingyu-cnb-") as work:
         directory = Path(work)
         packages = directory / "packages"
@@ -144,10 +162,8 @@ def main():
         key.touch(mode=0o600)
         key.write_text(os.environ.pop("UPDATE_SIGNING_KEY").strip() + "\n", encoding="ascii")
         output = []
-        for platform, name in filenames.items():
-            asset = published.get(name)
-            if not asset or asset["state"] != "uploaded" or not re.fullmatch(r"sha256:[0-9a-f]{64}", asset.get("digest") or ""):
-                raise RuntimeError(f"GitHub is missing an uploaded SHA-256-identified asset: {name}")
+        for platform, asset in installers.items():
+            name = asset["name"]
             subprocess.run(["gh", "release", "download", tag, "-R", GITHUB, "-p", name, "-D", str(packages)], check=True)
             installer = packages / name
             if installer.stat().st_size != asset["size"] or digest(installer) != asset["digest"][7:]:
