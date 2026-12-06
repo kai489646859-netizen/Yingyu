@@ -180,10 +180,15 @@ def main():
                 "prerelease": True, "make_latest": "false",
             })
         existing = {asset["name"] for asset in (mirror.get("assets") or [])}
-        to_upload = [item for item in output if item.suffix == ".json" or item.name not in existing]
+        to_upload = []
         for item in output:
-            if item not in to_upload:
-                verify_cnb(tag, item, checks)
+            if item.suffix == ".json" or item.name not in existing:
+                to_upload.append(item)
+            else:
+                try:
+                    verify_cnb(tag, item, checks)
+                except RuntimeError:
+                    to_upload.append(item)
         upload_cnb(tag, to_upload, packages)
         for item in to_upload:
             verify_cnb(tag, item, checks)
