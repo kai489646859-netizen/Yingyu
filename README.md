@@ -70,12 +70,6 @@ Android 8.0+（手机 / 平板） · Windows 10 / 11（x64） · 免费无广告
 - **Codex**
 - **Antigravity**
 
-## 💖 赞助
-
-如果映屿对你有帮助，欢迎通过微信扫描下方赞赏码，自愿支持项目持续维护。感谢你的支持！
-
-<img src="assets/sponsor-qr.png" alt="映屿微信赞赏二维码" width="240" height="240">
-
 ## 👤 联系作者
 
 - **作者**：一颗糖
