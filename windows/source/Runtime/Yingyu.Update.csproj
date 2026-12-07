@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><AssemblyName>Yingyu.Update</AssemblyName>
+    <VersionPrefix>0.1.0</VersionPrefix><InformationalVersion>0.1.0</InformationalVersion><AssemblyVersion>1.10.0.0</AssemblyVersion><FileVersion>0.1.0.0</FileVersion><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <NoWarn>CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Selene-LICENSE.txt" />
+    <None Update="Selene-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="LiquidGlass-LICENSE.txt" />
+    <None Update="LiquidGlass-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="CupertinoIcons-LICENSE.txt" />
+    <AssemblyMetadata Include="YingyuServiceOrigin" Value="$(YingyuServiceOrigin)" />
+    <AssemblyMetadata Include="YingyuUpdateOrigin" Value="$(YingyuUpdateOrigin)" />
+    <AssemblyMetadata Include="YingyuUpdatePublicKey" Value="$(YingyuUpdatePublicKey)" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Richasy.MpvKernel"><HintPath>../../payload/Richasy.MpvKernel.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Richasy.MpvKernel.Core"><HintPath>../../payload/Richasy.MpvKernel.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="FluentResults"><HintPath>../../payload/FluentResults.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions"><HintPath>../../payload/Microsoft.Extensions.Logging.Abstractions.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Yingyu.Core"><HintPath>../../payload/Yingyu.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.WinUI"><HintPath>../../payload/Microsoft.WinUI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.Windows.SDK.NET"><HintPath>../../payload/Microsoft.Windows.SDK.NET.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="WinRT.Runtime"><HintPath>../../payload/WinRT.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Security.Cryptography.ProtectedData"><HintPath>../../payload/System.Security.Cryptography.ProtectedData.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.InteractiveExperiences.Projection"><HintPath>../../payload/Microsoft.InteractiveExperiences.Projection.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
+
+

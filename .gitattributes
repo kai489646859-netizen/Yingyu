@@ -1,3 +1,5 @@
 *.md -text
-* linguist-vendored
-**/* linguist-vendored
+android/** linguist-detectable=true
+windows/** linguist-detectable=true
+windows/source/Native/vendor/** linguist-vendored
+scripts/** linguist-vendored

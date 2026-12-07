@@ -10,7 +10,7 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".git", "bin", "obj"}
 
-REQUIRED = ["README.md", "README_EN.md", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md", "OPEN_SOURCE_AND_DISCLAIMER.md"]
+REQUIRED = ["README.md", "README_EN.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "OPEN_SOURCE_AND_DISCLAIMER.md"]
 
 FORBIDDEN_SUFFIXES = {
     ".apk",

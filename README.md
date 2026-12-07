@@ -81,8 +81,8 @@ Android 8.0+（手机 / 平板） · Windows 10 / 11（x64） · 免费无广告
 - **作者**：一颗糖
 - **邮箱**：[kaixuan489646859@163.com](mailto:kaixuan489646859@163.com)
 
-## ⚖️ 免责声明
+## ⚖️ 开源协议与免责声明
+
+本项目使用 [GPL-3.0](LICENSE) 开源协议，所含第三方开源组件遵循各自许可证，详见 [第三方通知](THIRD_PARTY_NOTICES.md)、[开源与免责声明](OPEN_SOURCE_AND_DISCLAIMER.md) 及 [隐私说明](PRIVACY.md)。
 
 映屿仅提供独立第三方 Emby 客户端软件，不提供任何服务器、账号、影视、音频、字幕或弹幕资源。请仅连接获准使用的服务，并播放你有权使用的内容。映屿与 Emby、Dolby 及相关权利人无隶属或背书关系；HDR 与杜比视界兼容处理不代表官方认证或原生直通。
-
-所含第三方开源组件遵循各自许可证，详见 [第三方通知](THIRD_PARTY_NOTICES.md)、[免责声明](OPEN_SOURCE_AND_DISCLAIMER.md) 及 [隐私说明](PRIVACY.md)。
