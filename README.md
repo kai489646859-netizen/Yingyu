@@ -76,11 +76,10 @@ Android 8.0+（手机 / 平板） · Windows 10 / 11（x64） · 免费无广告
 
 <img src="assets/sponsor-qr.png" alt="映屿微信赞赏二维码" width="240" height="240">
 
-## 👤 作者与反馈
+## 👤 作者与联系
 
 - **作者**：一颗糖
 - **邮箱**：[kaixuan489646859@163.com](mailto:kaixuan489646859@163.com)
-- **问题反馈**：欢迎在 [GitHub Issues](https://github.com/kai489646859-netizen/Yingyu/issues) 提交，附上版本号、平台、复现步骤与脱敏日志（请勿包含服务器地址、账号、令牌或媒体直链）。
 
 ## ⚖️ 免责声明
 
