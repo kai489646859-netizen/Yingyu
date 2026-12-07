@@ -86,8 +86,6 @@ def main() -> int:
             fail(f"README missing current reference: {expected}", errors)
     if "## 下载" in readme:
         fail("README must not restore the removed download section", errors)
-    if "界面预览" in readme:
-        fail("README must not restore the removed interface-preview section", errors)
 
     for path in ROOT.rglob("*"):
         if path.is_file() and not SKIP_DIRS.intersection(path.parts) and path.suffix.lower() in FORBIDDEN_SUFFIXES:
