@@ -10,7 +10,7 @@
 
 **沉浸式放映厅 · 液态玻璃质感 · 原画直出不转码 · 蓝光原盘 / STRM · HDR / 杜比视界 · 弹幕与字幕 · 离线缓存 · 多账号管理**
 
-**[📦 GitHub Releases 下载](https://github.com/kai489646859-netizen/Yingyu/releases/latest)**　　**[⚡ 国内镜像下载（CNB）](https://cnb.cool/yingyu-player/downloads/-/releases)**
+**[📦 GitHub Releases 下载](https://github.com/YKT4896/Yingyu/releases/latest)**　　**[⚡ 国内镜像下载（CNB）](https://cnb.cool/yingyu-player/downloads/-/releases)**
 
 Android 8.0+（手机 / 平板） · Windows 10 / 11（x64） · 免费无广告
 
@@ -63,7 +63,7 @@ Android 8.0+（手机 / 平板） · Windows 10 / 11（x64） · 免费无广告
 
 ## 📥 获取与安装
 
-请前往 **[GitHub Releases](https://github.com/kai489646859-netizen/Yingyu/releases/latest)** 或 **[CNB 国内镜像](https://cnb.cool/yingyu-player/downloads/-/releases)** 获取最新正式版或测试版安装包（附 `SHA256SUMS.txt` 校验文件）。
+请前往 **[GitHub Releases](https://github.com/YKT4896/Yingyu/releases/latest)** 或 **[CNB 国内镜像](https://cnb.cool/yingyu-player/downloads/-/releases)** 获取最新正式版或测试版安装包（附 `SHA256SUMS.txt` 校验文件）。
 
 **Android（手机 / 平板）**
 
