@@ -47,11 +47,13 @@ Android 8.0+（手机 / 平板） · Windows 10 / 11（x64） · 免费无广告
 | **搜索界面** | **搜索结果** |
 | ![PC 搜索界面](assets/screenshots/pc-search.png) | ![PC 搜索结果](assets/screenshots/pc-search-results.png) |
 | **演员搜索** | |
-| ![PC 演员搜索](assets/screenshots/pc-actor-search.png) | |
+| ![PC 演员搜索](assets/screenshots/pc-actor-search.png) | ![PC 播放界面](assets/screenshots/pc-playback.png) |
 
 ### Android 平板端
 
 ![安卓平板首页](assets/screenshots/android-tablet-home.jpg)
+
+![安卓平板播放界面](assets/screenshots/android-tablet-playback.jpg)
 
 ### Android 手机端
 
