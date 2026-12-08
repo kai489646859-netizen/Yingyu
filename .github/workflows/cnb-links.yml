@@ -1,0 +1,28 @@
+name: Fix CNB release links
+
+# One-off maintenance: rewrite the old GitHub owner in CNB release descriptions.
+# Safe to re-run; only bodies containing the old owner are PATCHed.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cnb-fix-links
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - name: Rewrite old GitHub owner in CNB release bodies
+        env:
+          CNB_TOKEN: ${{ secrets.CNB_RELEASE_TOKEN }}
+        run: python3 scripts/fix_cnb_links.py
