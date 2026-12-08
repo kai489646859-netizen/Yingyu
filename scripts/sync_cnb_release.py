@@ -13,7 +13,7 @@ import urllib.error
 import urllib.request
 
 
-GITHUB = "kai489646859-netizen/Yingyu"
+GITHUB = "YKT4896/Yingyu"
 CNB = "yingyu-player/downloads"
 API = f"https://api.cnb.cool/{CNB}/-/releases"
 DOWNLOAD = f"https://cnb.cool/{CNB}/-/releases/download"

@@ -6,7 +6,7 @@ namespace Yingyu.Update;
 
 internal static class WindowsReleaseCheck
 {
-    internal const string Repository = "kai489646859-netizen/Yingyu";
+    internal const string Repository = "YKT4896/Yingyu";
     internal const string WindowsTagPrefix = "windows-formal-v";
     internal const string AndroidTagPrefix = "android-formal-v";
     internal const string InstallerPrefix = "Yingyu-Setup-x64-";

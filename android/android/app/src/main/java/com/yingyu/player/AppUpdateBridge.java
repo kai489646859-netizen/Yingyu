@@ -65,7 +65,7 @@ final class AppUpdateBridge {
                     result.success(null);
                 }
                 case "openRepository", "openBetaRelease", "openFeedbackIssue" -> {
-                    String address = "https://github.com/kai489646859-netizen/Yingyu";
+                    String address = "https://github.com/YKT4896/Yingyu";
                     if ("openBetaRelease".equals(call.method)) {
                         String tag = call.arguments();
                         if (tag == null || !tag.matches("(?:android-)?beta\\.[0-9]{1,5}\\.[0-9]{1,5}\\.[0-9]{1,5}\\.(?:0|[1-9][0-9]*)")) {

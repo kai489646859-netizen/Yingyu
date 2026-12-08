@@ -81,7 +81,7 @@ def main() -> int:
             fail(f"missing required file: {name}", errors)
 
     readme = (ROOT / "README.md").read_text("utf-8")
-    for expected in ("https://github.com/kai489646859-netizen/Yingyu/releases", "THIRD_PARTY_NOTICES.md", "OPEN_SOURCE_AND_DISCLAIMER.md"):
+    for expected in ("https://github.com/YKT4896/Yingyu/releases", "THIRD_PARTY_NOTICES.md", "OPEN_SOURCE_AND_DISCLAIMER.md"):
         if expected not in readme:
             fail(f"README missing current reference: {expected}", errors)
     if "## 下载" in readme:

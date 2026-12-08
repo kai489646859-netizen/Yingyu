@@ -141,7 +141,7 @@
 
 - 修复首次切换深浅色时设置标题和卡片可能跳动的问题，统一设置页内距和行间距的更新方式。
 
-[发行页](https://github.com/kai489646859-netizen/Yingyu/releases/tag/android-formal-v0.1.0)
+[发行页](https://github.com/YKT4896/Yingyu/releases/tag/android-formal-v0.1.0)
 
 ## 0.0.9
 
@@ -334,7 +334,7 @@
 - 修复选集缺少集号时显示异常、详情与演职员卡片缺角、播放器窄窗裁切，以及快捷键、锁定与定时器交互问题。
 - 修复 HDR 转 SDR 发灰、系统 HDR 桌面播放 SDR 时输出处理异常、STRM 起播定位及手动片尾提示失效。
 
-[发行页](https://github.com/kai489646859-netizen/Yingyu/releases/tag/android-formal-v0.0.4)
+[发行页](https://github.com/YKT4896/Yingyu/releases/tag/android-formal-v0.0.4)
 
 ## 0.0.3
 
@@ -371,7 +371,7 @@
 - 修复普通模式和放映厅还原窗口时顶部出现横条，以及海报和内容滚到透明标题栏下方时被截断的问题。
 - 修复放映厅精选右箭头影响纵向滚动的问题，点击时只横向滚动海报。
 
-[发行页](https://github.com/kai489646859-netizen/Yingyu/releases/tag/android-formal-v0.0.3)
+[发行页](https://github.com/YKT4896/Yingyu/releases/tag/android-formal-v0.0.3)
 
 ## 0.0.2
 
@@ -396,7 +396,7 @@
 - 整体亮度调整上限统一为 100%。
 - 在实际输出为 SDR 时开放画质预设，包括 HDR 或杜比片源转 SDR；改善转 SDR 时的暗阶和中间调，右键影视参数显示当前输出。
 
-[发行页](https://github.com/kai489646859-netizen/Yingyu/releases/tag/android-formal-v0.0.2)
+[发行页](https://github.com/YKT4896/Yingyu/releases/tag/android-formal-v0.0.2)
 
 ## 0.0.1
 
@@ -456,4 +456,4 @@
 - **首页与图片**　修复精选轮播动画中点击详情失效、切换账号后轮播不恢复、图片迟到导致布局跳动，以及慢背景阻塞主海报与演员图片的问题。
 - **窗口与输入**　修复部分环境枚举显示器时启动退出、海报墙滚动时误打开详情、关掉弹层后快捷键仍被拦截，以及窗口播放时光标未正确恢复。
 
-[发行页](https://github.com/kai489646859-netizen/Yingyu/releases/tag/android-formal-v0.0.1)
+[发行页](https://github.com/YKT4896/Yingyu/releases/tag/android-formal-v0.0.1)

@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   sync:
-    if: github.repository == 'kai489646859-netizen/Yingyu' && (startsWith(inputs.tag || github.event.release.tag_name, 'android-formal-v') || startsWith(inputs.tag || github.event.release.tag_name, 'android-beta.') || startsWith(inputs.tag || github.event.release.tag_name, 'windows-formal-v') || startsWith(inputs.tag || github.event.release.tag_name, 'windows-beta.'))
+    if: github.repository == 'YKT4896/Yingyu' && (startsWith(inputs.tag || github.event.release.tag_name, 'android-formal-v') || startsWith(inputs.tag || github.event.release.tag_name, 'android-beta.') || startsWith(inputs.tag || github.event.release.tag_name, 'windows-formal-v') || startsWith(inputs.tag || github.event.release.tag_name, 'windows-beta.'))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
