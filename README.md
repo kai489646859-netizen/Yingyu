@@ -55,9 +55,9 @@ Android 8.0+（手机 / 平板） · Windows 10 / 11（x64） · 免费无广告
 
 ### Android 手机端
 
-| 放映厅首页 | 首页视图 | 媒体库 |
-| :---: | :---: | :---: |
-| ![安卓手机首页](assets/screenshots/android-phone-home-1.jpg) | ![安卓手机首页 2](assets/screenshots/android-phone-home-2.jpg) | ![安卓手机媒体库](assets/screenshots/android-phone-library.jpg) |
+| 放映厅首页 | 媒体库 | 搜索页面 | 账户界面 |
+| :---: | :---: | :---: | :---: |
+| ![安卓手机首页](assets/screenshots/android-phone-home.jpg) | ![安卓手机媒体库](assets/screenshots/android-phone-library.jpg) | ![安卓手机搜索页面](assets/screenshots/android-phone-search.jpg) | ![安卓手机账户界面](assets/screenshots/android-phone-account.jpg) |
 
 ## 📥 获取与安装
 
