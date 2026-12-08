@@ -37,13 +37,27 @@ Android 8.0+（手机 / 平板） · Windows 10 / 11（x64） · 免费无广告
 
 ## 📸 界面预览
 
-> 界面预览图待补充，后续填入后展示。
+### Windows 桌面端
 
-| 放映厅首页 | 影片详情页 |
+| 放映厅首页 | 媒体库 |
 | :---: | :---: |
-| *（待填入）* | *（待填入）* |
-| **播放器界面** | **媒体库 / 设置** |
-| *（待填入）* | *（待填入）* |
+| ![PC 首页](assets/screenshots/pc-home.png) | ![PC 媒体库](assets/screenshots/pc-library.png) |
+| **影片详情页** | **随机推荐** |
+| ![PC 影片详情页](assets/screenshots/pc-detail.png) | ![PC 随机推荐](assets/screenshots/pc-random.png) |
+| **搜索界面** | **搜索结果** |
+| ![PC 搜索界面](assets/screenshots/pc-search.png) | ![PC 搜索结果](assets/screenshots/pc-search-results.png) |
+| **演员搜索** | |
+| ![PC 演员搜索](assets/screenshots/pc-actor-search.png) | |
+
+### Android 平板端
+
+![安卓平板首页](assets/screenshots/android-tablet-home.jpg)
+
+### Android 手机端
+
+| 放映厅首页 | 首页视图 | 媒体库 |
+| :---: | :---: | :---: |
+| ![安卓手机首页](assets/screenshots/android-phone-home-1.jpg) | ![安卓手机首页 2](assets/screenshots/android-phone-home-2.jpg) | ![安卓手机媒体库](assets/screenshots/android-phone-library.jpg) |
 
 ## 📥 获取与安装
 
