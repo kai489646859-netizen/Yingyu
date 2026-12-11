@@ -1,5 +1,17 @@
 <div align="center">
 
+<table>
+<tr><td align="center">
+
+### ⚠️ 仓库已迁移
+
+**本仓库停止更新，正式仓库 → [YKT4896/Yingyu](https://github.com/YKT4896/Yingyu)**
+
+最新版本、安装包、更新日志与新功能说明都只在新仓库发布；本仓库仅保留历史发行记录，不再追加发布。
+
+</td></tr>
+</table>
+
 <img src="assets/icon.png" width="96" height="96" alt="Yingyu · 映屿">
 
 # Yingyu · 映屿
